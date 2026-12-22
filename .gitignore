@@ -1,10 +1,6 @@
 # 会话/项目元数据，不上传
 .codebuddy/
 
-/*.mp4
-/*.png
-/*.html
-/*.apk
 /build/
 /out/
 
