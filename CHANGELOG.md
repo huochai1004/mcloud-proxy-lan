@@ -31,4 +31,4 @@
 ### 仓库内容
 
 - 只收录源码（`source/apktool/`、`source/java/`、`source/scripts/`）、说明文档与构建脚本
-- 成品 APK 通过 [Release](https://github.com/gaoshang1004-prog/mcloud-proxy-lan/releases/tag/v1.0) 分发；教程视频、截图与落地页不入库
+- 成品 APK 通过 [Release](https://github.com/huochai1004/mcloud-proxy-lan/releases/tag/v1.0) 分发；教程视频、截图与落地页不入库
