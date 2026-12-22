@@ -1,7 +1,6 @@
 # 会话/项目元数据，不上传
 .codebuddy/
 
-# 教程视频、截图预览、落地页网页与成品 APK 不入库（APK 走 Release）
 /*.mp4
 /*.png
 /*.html

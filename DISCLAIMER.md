@@ -16,7 +16,7 @@
 
 ## 版权与许可
 
-- 原始项目为 [xingjunfeng/mc-loud-proxy](https://github.com/xingjunfeng/mc-loud-proxy)，原 APK 及其中第三方代码、资源的版权归原作者及各自权利人所有。
+- 原始项目为 [lzp665/mc-loud-proxy](https://github.com/lzp665/mc-loud-proxy)，原 APK 及其中第三方代码、资源的版权归原作者及各自权利人所有。
 - 本仓库仅收录针对该 APK 的修改工程与构建脚本，**未附带开源许可证，默认保留所有权利**；未经许可不得二次分发或商用。
 - 按「现状」提供，无担保、不提供技术支持；权利人提出异议时，作者会立即停止分发并删除相关内容。
 
