@@ -109,9 +109,9 @@ rep("044", [
     ('<span class="u044-t">Where are my files saved?</span>', '<span class="u044-t">文件会写到内部存储吗？</span>'),
     ('<p>Everything saves to its project automatically, and you can restore versions for 30 days.</p><a href="#">About version history <i aria-hidden="true">→</i></a>',
      '<p>不会。只写应用私有目录，卸载时系统整包删除；没有外部存储读写权限。</p><a href="#features">看能力 <i aria-hidden="true">→</i></a>'),
-    ('<span class="u044-t">Is there a student discount?</span>', '<span class="u044-t">两个版本能同时装吗？</span>'),
+    ('<span class="u044-t">Is there a student discount?</span>', '<span class="u044-t">令牌过期了怎么办？</span>'),
     ('<p>Verify with a school email and get Pro free for a year.</p><a href="#">Verify student status <i aria-hidden="true">→</i></a>',
-     '<p>能，包名不同可共存；但两版都占 8787，同时运行会端口冲突，用之前先清掉另一个。</p><a href="#download">看版本 <i aria-hidden="true">→</i></a>'),
+     '<p>重新点一次「一键登录取令牌」即可，令牌会自动写回，不用重装 App。</p><a href="#download">去下载 <i aria-hidden="true">→</i></a>'),
     ("it.querySelector('.u044-a a').addEventListener('click', function (e) { e.preventDefault(); });",
      "/* 答案里的链接指向页内锚点 */"),
 ])
@@ -314,12 +314,11 @@ html = f"""<!doctype html>
 
   <section id="download" style="border-bottom:0">
     <span class="eyebrow">DOWNLOAD</span>
-    <h2 class="sec">两个版本，随便用哪个</h2>
-    <p class="lead">包名不同，可以同时装；但两版都监听 8787，同时运行会端口冲突，切换前先清掉另一个。</p>
+    <h2 class="sec">下载局域网版</h2>
+    <p class="lead">一键登录取令牌、同 Wi-Fi 多设备共享、地址与二维码、后台保活。包名 <code>com.mcloudproxy.lan</code>。</p>
     <div style="display:flex;justify-content:center;margin-top:26px">{block('425')}</div>
     <div id="dl-cards">
-      <div class="dl hi"><h3>局域网版（推荐）</h3><p>一键登录取令牌、同 Wi-Fi 多设备共享、地址与二维码、后台保活。包名 <code>com.mcloudproxy.lan</code>。</p><span class="fn">云盘AI代理_1.0_局域网版.apk</span></div>
-      <div class="dl"><h3>黑色图标版</h3><p>只把原包的系统图标换成了黑底云朵箭头，其余保持原样，仅本机 127.0.0.1 可用。包名 <code>com.mcloudproxy</code>。</p><span class="fn">云盘AI代理_1.0_黑色图标.apk</span></div>
+      <div class="dl hi"><h3>云盘AI代理 · 局域网版</h3><p>默认监听 0.0.0.0:8787，支持 apiKey 保护、mDNS 发现与前台保活；令牌只保存在本机私有目录。</p><span class="fn">mcloud-proxy-lan-v1.0.apk</span></div>
     </div>
   </section>
 </main>

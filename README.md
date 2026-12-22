@@ -42,22 +42,6 @@
 
 顶部控制台卡片（状态、重启/停止代理、一键登录、令牌管理等）**仅在 App 内显示**；其他设备用浏览器打开 `http://手机IP:8787/setup` 时该卡片自动隐藏，仍是纯设置页。
 
-## 两个版本的区别
-
-| | 黑色图标版 | 局域网版（本仓库） |
-|---|---|---|
-| 包名 | `com.mcloudproxy` | `com.mcloudproxy.lan` |
-| 图标 | 换成黑色 mipmap 图标 | 沿用原图标 |
-| 监听 | `127.0.0.1:8787` | 默认 `0.0.0.0:8787`，可开关 |
-| 界面 | 原生界面 | 整合为单一 WebView 页面，Lucian 组件风格 |
-| 局域网信息 / 二维码 / 复制 | 无 | 有 |
-| 一键登录取令牌 / 令牌管理导出 | 无 | 有 |
-| apiKey、mDNS、前台保活 | 无 | 有 |
-| 权限 | INTERNET、前台服务 | 另加 ACCESS_WIFI_STATE、ACCESS_NETWORK_STATE、POST_NOTIFICATIONS、WAKE_LOCK、REQUEST_IGNORE_BATTERY_OPTIMIZATIONS |
-| 本仓库是否收录 | **否** | 是 |
-
-两版使用同一签名证书、包名不同，可同时安装；但都监听 8787 端口，**同时运行会端口冲突（EADDRINUSE）**，一次只开一个。
-
 ## 源码与构建
 
 完整源码在 [`source/`](source/) 目录：
@@ -68,7 +52,7 @@
 | `source/java/` | 新增/改写的 Java 源码：`LanUi`、`TokenLogin`、`AppBridge`、`AppWebViewClient`、`ScrollBridge`（经 `javac --release 8` + `d8` + `baksmali` 生成 `classes3` smali） |
 | `source/scripts/` | 构建与界面改造脚本、Lucian 组件样式 token 与原始组件素材 |
 | `build.sh` | 一键重建脚本（提取 so → 回编译 → 对齐 → 签名验证） |
-| `CHANGELOG.md` / `DISCLAIMER.md` | 改动记录与使用/免责声明 |
+| `DISCLAIMER.md` | 使用须知与免责声明 |
 
 重建步骤：
 
