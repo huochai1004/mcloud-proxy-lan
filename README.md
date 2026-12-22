@@ -15,7 +15,8 @@
 
 ## 下载与安装
 
-**[下载局域网版 APK](云盘AI代理_1.0_局域网版.apk)**（约 64 MB）
+**[下载局域网版 APK（v1.0 Release）](https://github.com/gaoshang1004-prog/mcloud-proxy-lan/releases/download/v1.0/mcloud-proxy-lan-v1.0.apk)**（约 64 MB）
+也可直接取仓库内的 [云盘AI代理_1.0_局域网版.apk](云盘AI代理_1.0_局域网版.apk)。
 
 | 项 | 值 |
 |---|---|
