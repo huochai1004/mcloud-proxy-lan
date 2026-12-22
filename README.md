@@ -2,7 +2,7 @@
 
 把 **云盘AI代理 1.0** 改造成可在局域网使用的 OpenAI 兼容代理：手机上运行服务，同一 Wi-Fi 下的电脑或其他手机把 Base URL 指向手机 IP，就能直接调用 `/v1` 接口。
 
-本项目是**修改版分发**。原始项目为 `mc-loud-proxy`，原始安装包为 `云盘AI代理_1.0.zip` 内的 APK；本仓库只收录源码与局域网版 APK，不含教程视频、截图和落地页网页。
+本项目是**修改版分发**。原始项目为 `mc-loud-proxy`，原始安装包为 `云盘AI代理_1.0.zip` 内的 APK；本仓库只收录源码与文档，成品 APK 通过 Release 分发，不含教程视频、截图和落地页网页。
 
 ## 能干嘛
 
@@ -15,8 +15,7 @@
 
 ## 下载与安装
 
-**[下载局域网版 APK（v1.0 Release）](https://github.com/gaoshang1004-prog/mcloud-proxy-lan/releases/download/v1.0/mcloud-proxy-lan-v1.0.apk)**（约 64 MB）
-也可直接取仓库内的 [云盘AI代理_1.0_局域网版.apk](云盘AI代理_1.0_局域网版.apk)。
+**[下载局域网版 APK（v1.0 Release）](https://github.com/gaoshang1004-prog/mcloud-proxy-lan/releases/download/v1.0/mcloud-proxy-lan-v1.0.apk)**（约 64 MB；仓库只收录源码，成品 APK 通过 Release 分发）
 
 | 项 | 值 |
 |---|---|
@@ -63,18 +62,21 @@
 
 完整源码在 [`source/`](source/) 目录：
 
-| 目录 | 内容 |
+| 路径 | 内容 |
 |---|---|
 | `source/apktool/` | apktool 工程：`AndroidManifest.xml`、`res/`、`smali/`、`smali_classes2/`、`smali_classes3/`、`assets/node/server.mjs` 与 `setup.html`、`assets/app.html` |
 | `source/java/` | 新增/改写的 Java 源码：`LanUi`、`TokenLogin`、`AppBridge`、`AppWebViewClient`、`ScrollBridge`（经 `javac --release 8` + `d8` + `baksmali` 生成 `classes3` smali） |
 | `source/scripts/` | 构建与界面改造脚本、Lucian 组件样式 token 与原始组件素材 |
+| `build.sh` | 一键重建脚本（提取 so → 回编译 → 对齐 → 签名验证） |
+| `CHANGELOG.md` / `DISCLAIMER.md` | 改动记录与使用/免责声明 |
 
 重建步骤：
 
-1. 从 APK 解包出 `lib/arm64-v8a/`（`libnode.so`、`libc++_shared.so`）放回 `source/apktool/lib/`
-2. `apktool b source/apktool -o unsigned.apk`
-3. `zipalign -p -f 4 unsigned.apk aligned.apk`
-4. `apksigner sign --ks <你自己的 keystore> --out signed.apk aligned.apk`
+```bash
+./build.sh <基础APK路径> <keystore路径> [输出APK路径]
+```
+
+脚本会自动从基础 APK 提取 `lib/arm64-v8a/` 下的 `libnode.so`、`libc++_shared.so`、`libnative-lib.so`，再调用 `apktool`、`zipalign`、`apksigner`；需设置 `APKTOOL_JAR` 与 `ANDROID_HOME`（或 `ZIPALIGN` / `APKSIGNER`）。
 
 仓库不含 `lib/*.so`（约 63 MB 第三方二进制，可从 APK 提取）与签名私钥 `debug.keystore`。覆盖安装需沿用与已安装版本相同的签名证书；改动 `assets/node/` 里的前端资源后要递增 `assets/node/version.txt`，否则 App 不会刷新私有目录中的旧文件。
 
@@ -88,4 +90,4 @@
 
 ## 免责声明
 
-本仓库仅为个人学习与研究用途的修改版，**非官方发布**。APK 中包含第三方应用的代码与资源，版权归原作者所有。使用请遵守相关服务的使用条款与所在地法律法规；登录令牌、apiKey 均为敏感凭据，请勿分享或提交到仓库。使用本项目产生的任何后果由使用者自行承担。
+详见 [DISCLAIMER.md](DISCLAIMER.md)：仅用于个人学习与研究，非官方发布；登录令牌、apiKey 均为敏感凭据，请勿分享或提交到仓库。
