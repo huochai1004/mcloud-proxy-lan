@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="btnBat" />
+    <item type="id" name="btnHelp" />
+    <item type="id" name="btnLogs" />
+    <item type="id" name="btnOpenSetup" />
+    <item type="id" name="btnPaste" />
+    <item type="id" name="btnRestart" />
+    <item type="id" name="btnStop" />
+    <item type="id" name="progress" />
+    <item type="id" name="tvDetail" />
+    <item type="id" name="tvStatus" />
+    <item type="id" name="webView" />
+</resources>

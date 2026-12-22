@@ -73,6 +73,25 @@
 
 两版使用同一签名证书、包名不同，可同时安装；但都监听 8787 端口，**同时运行会端口冲突（EADDRINUSE）**，一次只开一个。
 
+## 源码与构建
+
+完整源码在 [`source/`](source/) 目录：
+
+| 目录 | 内容 |
+|---|---|
+| `source/apktool/` | apktool 工程：`AndroidManifest.xml`、`res/`、`smali/`、`smali_classes2/`、`smali_classes3/`、`assets/node/server.mjs` 与 `setup.html`、`assets/app.html` |
+| `source/java/` | 新增/改写的 Java 源码：`LanUi`、`TokenLogin`、`AppBridge`、`AppWebViewClient`、`ScrollBridge`（经 `javac --release 8` + `d8` + `baksmali` 生成 `classes3` smali） |
+| `source/scripts/` | 构建与界面改造脚本、Lucian 组件样式 token 与原始组件素材 |
+
+重建步骤：
+
+1. 从 APK 解包出 `lib/arm64-v8a/`（`libnode.so`、`libc++_shared.so`）放回 `source/apktool/lib/`
+2. `apktool b source/apktool -o unsigned.apk`
+3. `zipalign -p -f 4 unsigned.apk aligned.apk`
+4. `apksigner sign --ks <你自己的 keystore> --out signed.apk aligned.apk`
+
+仓库不含 `lib/*.so`（约 63 MB 第三方二进制，可从 APK 提取）与签名私钥 `debug.keystore`。覆盖安装需沿用与已安装版本相同的签名证书；改动 `assets/node/` 里的前端资源后要递增 `assets/node/version.txt`，否则 App 不会刷新私有目录中的旧文件。
+
 ## 技术说明
 
 - 数据只写入应用私有目录 `/data/data/<包名>/files/mc-loud-proxy/`（`config.json`、`server.log`、`sessions.json`、`lan-mode.txt` 等），**不申请外部存储权限**，也不会在内部存储根目录建文件
